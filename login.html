@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Member login — FLYTSION</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gloock&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;font-family:Figtree,sans-serif;color:#07111f;background:#f3f1ec}
+aside{padding:48px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(0deg,#07111f,rgba(7,17,31,.35)),url('https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=1600&q=85') center/cover}
+a{color:inherit}.brand{font:24px Gloock,serif;letter-spacing:.25em;text-decoration:none}
+h1{font:clamp(36px,5vw,64px)/1.1 Gloock,serif;margin:0 0 12px}
+main{display:grid;place-items:center;padding:40px 24px}
+.card{width:min(400px,100%);animation:in .9s cubic-bezier(.19,1,.22,1)}@keyframes in{from{opacity:0;transform:translateY(24px)}}
+h2{font:34px Gloock,serif;margin:0 0 8px}p{line-height:1.6;opacity:.75}
+label{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:18px 0 0}
+input{display:block;width:100%;margin-top:8px;padding:15px;border:1px solid #d8d3c9;border-radius:10px;font:15px Figtree,sans-serif;background:#fff}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #cba56a;outline-offset:3px}
+.row{display:flex;justify-content:space-between;margin:14px 0 22px;font-size:13px}
+.show{border:0;background:none;padding:0;cursor:pointer;font:inherit}
+.go{width:100%;padding:16px;border:0;border-radius:40px;background:#07111f;color:#fff;font:700 14px Figtree,sans-serif;cursor:pointer;transition:.3s}.go:hover{background:#cba56a;color:#07111f}
+#msg{min-height:24px;font-size:14px;color:#80591f;opacity:1}
+@media(max-width:800px){body{grid-template-columns:1fr}aside{min-height:260px;padding:28px;gap:40px}}
+@media(prefers-reduced-motion:reduce){.card{animation:none}}
+</style>
+</head>
+<body>
+<aside><a class="brand" href="index.html">FLYTSION</a><div><h1>Membership,<br>with altitude.</h1><p>Your journeys and charter requests in one place.</p></div></aside>
+<main><div class="card">
+<h2>Member login</h2><p>Welcome back. Sign in to continue.</p>
+<form id="login">
+<label>Email<input name="email" type="email" autocomplete="username" required></label>
+<label>Password<input id="pw" name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+<div class="row"><button type="button" class="show">Show password</button><a href="mailto:hello@flytsion.com?subject=Password%20help">Forgot password?</a></div>
+<button class="go" type="submit">Sign in ↗</button>
+<p id="msg" role="status"></p>
+</form>
+<p>Not a member? <a href="mailto:hello@flytsion.com?subject=Membership%20request">Request membership</a><br><a href="index.html">← Back to website</a></p>
+</div></main>
+<script>
+/* Set to your auth provider's HTTPS login URL. It must check the password on the server. */
+const AUTH_URL='', MEMBER_PAGE='';
+const form=document.getElementById('login'),msg=document.getElementById('msg'),pw=document.getElementById('pw'),show=document.querySelector('.show');
+show.onclick=()=>{const hidden=pw.type==='password';pw.type=hidden?'text':'password';show.textContent=hidden?'Hide password':'Show password'};
+form.addEventListener('submit',async e=>{e.preventDefault();
+  if(!AUTH_URL){msg.textContent='Member sign-in is not open yet. Please request membership or email us.';return}
+  msg.textContent='Signing in…';
+  try{const r=await fetch(AUTH_URL,{method:'POST',body:new FormData(form),credentials:'include'});if(!r.ok)throw 0;location.href=MEMBER_PAGE||'index.html'}
+  catch{msg.textContent='We could not sign you in. Check your details and try again.'}
+});
+</script>
+</body>
+</html>
