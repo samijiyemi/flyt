@@ -131,8 +131,7 @@
             rgba(4, 7, 9, 0.08) 100%
           ),
           linear-gradient(0deg, rgba(4, 7, 9, 0.65), transparent 48%),
-          url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=2200&q=90")
-            center 47% / cover no-repeat;
+          url("./images/hero.jpg") center 47% / cover no-repeat;
         transform: scale(1.02);
       }
       .hero-content {
@@ -578,7 +577,7 @@
       }
       .footer-brand {
         display: block;
-        width: 100px;
+        width: 36px;
       }
       .footer-brand img {
         width: 100%;
@@ -1608,6 +1607,47 @@
         font-weight: 700;
         color: var(--gold);
       }
+      .steps,
+      .services-list {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .steps li,
+      .services-list li {
+        padding: 30px;
+        border-top: 1px solid var(--gold);
+        background: rgba(203, 165, 106, 0.07);
+      }
+      .steps b {
+        font: 42px var(--serif);
+        color: var(--gold);
+      }
+      .steps h3,
+      .services-list h3 {
+        font: 24px var(--serif);
+        margin: 12px 0 8px;
+      }
+      .steps p,
+      .services-list p {
+        line-height: 1.7;
+        font-size: 14px;
+        opacity: 0.75;
+        margin: 0;
+      }
+      .concierge {
+        background: var(--ink);
+        color: #fff;
+      }
+      .plane-card a {
+        margin-top: 16px;
+        color: inherit;
+        font-weight: 700;
+        font-size: 12px;
+      }
     </style>
   </head>
   <body>
@@ -1819,7 +1859,7 @@
           </article>
           <article class="service-card">
             <img
-              src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1300&q=85"
+              src="./images/hero.jpg"
               alt="Passenger aircraft above the clouds"
               loading="lazy"
             />
@@ -1927,8 +1967,8 @@
               </div>
             </dl>
             <button type="button" data-class="Midsize jet">
-              Request this class ↗
-            </button>
+              Request this class ↗</button
+            ><a href="aircraft.html?jet=hawker-900xp">View an aircraft →</a>
           </article>
           <article class="plane-card">
             <figure>
@@ -1979,8 +2019,8 @@
               </div>
             </dl>
             <button type="button" data-class="Heavy jet">
-              Request this class ↗
-            </button>
+              Request this class ↗</button
+            ><a href="aircraft.html?jet=legacy-600">View an aircraft →</a>
           </article>
           <article class="plane-card">
             <figure>
@@ -2005,8 +2045,8 @@
               </div>
             </dl>
             <button type="button" data-class="Ultra long range">
-              Request this class ↗
-            </button>
+              Request this class ↗</button
+            ><a href="aircraft.html?jet=g550">View an aircraft →</a>
           </article>
         </div>
       </section>
@@ -2172,6 +2212,75 @@
         </div>
       </section>
 
+      <section class="section" id="process">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Charter process</div>
+            <h2>Your journey,<br />made simple.</h2>
+          </div>
+        </div>
+        <ol class="steps">
+          <li>
+            <b>01</b>
+            <h3>Tell us your trip</h3>
+            <p>
+              Send your route, dates and passenger count. There is nothing to
+              pay to ask.
+            </p>
+          </li>
+          <li>
+            <b>02</b>
+            <h3>Review your options</h3>
+            <p>
+              We reply with suitable aircraft and an itemised quote to compare.
+            </p>
+          </li>
+          <li>
+            <b>03</b>
+            <h3>Confirm and fly</h3>
+            <p>
+              Once you approve, crew and airport slots are arranged. Licensed
+              carriers operate the flight.
+            </p>
+          </li>
+        </ol>
+      </section>
+      <section class="section concierge" id="concierge">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Concierge services</div>
+            <h2>Handled,<br />end to end.</h2>
+          </div>
+        </div>
+        <ul class="services-list">
+          <li>
+            <h3>Private jet charter</h3>
+            <p>
+              On-demand flights from Lagos and Abuja, planned around your
+              schedule.
+            </p>
+          </li>
+          <li>
+            <h3>Dedicated broker</h3>
+            <p>One point of contact from your first message to landing.</p>
+          </li>
+          <li>
+            <h3>Crew &amp; slots</h3>
+            <p>Crew, airport slots and ground handling coordinated for you.</p>
+          </li>
+          <li>
+            <h3>Onboard catering</h3>
+            <p>
+              Meals and drinks arranged to your preferences and listed in your
+              quote.
+            </p>
+          </li>
+          <li>
+            <h3>Clear quotes</h3>
+            <p>Costs set out line by line before you commit.</p>
+          </li>
+        </ul>
+      </section>
       <section class="section faq" id="faq">
         <div class="section-head">
           <div>
@@ -2645,6 +2754,33 @@
             ),
           ),
         );
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script>
+      if (
+        window.Lenis &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        document.documentElement.style.scrollBehavior = "auto";
+        const l = new Lenis({
+          lerp: 0.085,
+          prevent: (n) => !!n.closest(".airports,.modal,.map"),
+        });
+        const f = (t) => {
+          l.raf(t);
+          requestAnimationFrame(f);
+        };
+        requestAnimationFrame(f);
+        document.querySelectorAll('a[href^="#"]').forEach((a) =>
+          a.addEventListener("click", (e) => {
+            const h = a.getAttribute("href");
+            if (h.length > 1 && document.querySelector(h)) {
+              e.preventDefault();
+              l.scrollTo(h, { offset: -60 });
+            }
+          }),
+        );
+      }
     </script>
   </body>
 </html>
